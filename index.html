@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>BAJAO — Party ka DJ, ready hai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#050505; --panel:#0d0d0d; --panel2:#141414; --line:#333; --line2:#4a4a4a;
+  --lime:#c6ff00; --lime-dim:#5c7300; --white:#fff; --mut:#9a9a9a; --mut2:#666;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--white);font-family:Inter,system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:40px}
+a{color:inherit}
+.display{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1c1c1c}
+.topbar-in{display:flex;align-items:center;gap:14px;min-height:58px}
+.logo{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.02em;background:none;border:0;color:var(--white);padding:6px 2px}
+.logo b{color:var(--lime);font-weight:400}
+.topnav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.topnav button{background:none;border:1px solid transparent;color:var(--mut);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.topnav button:hover,.topnav button.on{color:var(--lime);border-color:var(--line)}
+.free-badge{font-size:12px;font-weight:700;color:#0a0a0a;background:var(--lime);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.free-badge.used{background:#222;color:var(--mut)}
+.owner-box{display:inline-flex;align-items:center;gap:9px;background:#111;border:1px solid var(--line);border-radius:14px;
+  padding:6px 12px 6px 7px;text-decoration:none;line-height:1.15;min-height:44px}
+.owner-box:hover{border-color:var(--lime)}
+.owner-avatar{width:32px;height:32px;border-radius:50%;background:var(--lime);color:#0a0a0a;flex:none;
+  display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:17px}
+.owner-text{display:flex;flex-direction:column;min-width:0}
+.owner-name{font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
+.owner-handle{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--lime);white-space:nowrap}
+.owner-handle svg{width:13px;height:13px;flex:none}
+
+/* ---------- splash ---------- */
+#splash{min-height:calc(100dvh - 58px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px 70px}
+#splash h1{font-size:clamp(96px,21vw,300px);line-height:.95;margin:0;color:var(--lime)}
+.splash-sub{font-size:clamp(24px,3.4vw,44px);color:rgba(255,255,255,.6);margin:14px 0 0}
+.splash-line{font-size:clamp(24px,3vw,40px);color:var(--lime);margin:26px 0 0;min-height:1.25em;transition:opacity .35s}
+.splash-line.fade{opacity:0}
+.splash-desc{margin:30px auto 0;max-width:560px;color:var(--mut);font-size:15px;line-height:1.6}
+.splash-desc button{background:none;border:0;color:var(--mut);text-decoration:underline;padding:4px 2px;min-height:32px}
+.splash-desc button:hover{color:#fff}
+.big-cta{margin-top:36px;background:var(--lime);color:#0a0a0a;border:0;border-radius:18px;
+  font-family:Anton,Impact,sans-serif;font-size:30px;letter-spacing:.03em;padding:16px 44px;text-transform:uppercase}
+.big-cta:hover{filter:brightness(1.08)}
+.big-cta:active{transform:scale(.98)}
+.splash-stats{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;margin-top:44px;color:var(--mut2);font-size:13px;font-weight:600}
+.splash-stats b{color:#fff;font-family:Anton,sans-serif;font-size:20px;font-weight:400;display:block}
+
+/* ---------- wizard ---------- */
+.progress{height:6px;background:#1c1c1c;border-radius:99px;overflow:hidden;margin:26px 0 8px}
+.progress i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.step-meta{display:flex;justify-content:space-between;color:var(--mut2);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.q-title{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:22px 0 8px}
+.q-title span{color:var(--lime)}
+.q-hint{color:var(--mut);margin:0 0 26px;font-size:15px;line-height:1.55;max-width:640px}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:760px){.card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pick-card{text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;color:#fff;position:relative;transition:border-color .15s,background .15s;min-height:104px;width:100%;min-width:0;overflow:hidden}
+.pick-card:hover{border-color:var(--line2)}
+.pick-card .t{font-family:Anton,Impact,sans-serif;font-size:clamp(24px,3.4vw,36px);text-transform:uppercase;line-height:1.05;display:block;padding-right:34px}
+.pick-card .s{color:var(--mut);font-size:14px;margin-top:8px;display:block;line-height:1.45}
+.pick-card .tick{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;border:2px solid var(--line2);
+  display:grid;place-items:center;color:#0a0a0a;font-weight:800;font-size:15px}
+.pick-card.sel{border-color:var(--lime);background:#121a00}
+.pick-card.sel .t{color:var(--lime)}
+.pick-card.sel .tick{background:var(--lime);border-color:var(--lime)}
+.wizard-foot{display:flex;align-items:center;gap:14px;margin:34px 0 60px}
+.btn-back{background:none;border:2px solid var(--line);color:#fff;border-radius:16px;padding:12px 26px;
+  font-family:Anton,sans-serif;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.btn-back:hover{border-color:var(--line2)}
+.btn-next{margin-left:auto;background:var(--lime);color:#0a0a0a;border:0;border-radius:16px;padding:14px 40px;
+  font-family:Anton,sans-serif;font-size:26px;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 0 0 0 rgba(198,255,0,.0)}
+.btn-next:disabled{background:var(--lime-dim);color:rgba(0,0,0,.55);cursor:not-allowed}
+.btn-next:not(:disabled):hover{filter:brightness(1.08)}
+.sel-count{color:var(--mut);font-size:14px;font-weight:600}
+.search-box{width:100%;background:var(--panel);border:2px solid var(--line);border-radius:16px;color:#fff;
+  padding:15px 18px;font-size:16px;margin-bottom:18px;outline:none}
+.search-box:focus{border-color:var(--lime)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--panel);border:2px solid var(--line);color:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
+.chip:hover{border-color:var(--line2)}
+.chip.sel{background:var(--lime);border-color:var(--lime);color:#0a0a0a}
+.skip-note{color:var(--mut2);font-size:14px;margin-top:18px}
+
+/* ---------- review / lists ---------- */
+.set-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin:30px 0 6px}
+.set-head h2{font-size:clamp(36px,6vw,60px);margin:0;line-height:1}
+.set-head h2 span{color:var(--lime)}
+.set-summary{color:var(--mut);font-size:14px;line-height:1.6;margin:8px 0 22px;max-width:720px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.tool-btn{background:var(--panel2);border:2px solid var(--line);color:#fff;border-radius:14px;padding:10px 18px;font-weight:700;font-size:14px}
+.tool-btn:hover{border-color:var(--lime);color:var(--lime)}
+.tool-btn.primary{background:var(--lime);border-color:var(--lime);color:#0a0a0a;font-family:Anton,sans-serif;font-size:20px;letter-spacing:.04em;text-transform:uppercase;padding:12px 30px}
+.tool-btn.danger:hover{border-color:#ff4d4d;color:#ff6b6b}
+.song-row{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid #222;border-radius:16px;padding:13px 16px;margin-bottom:10px}
+.song-row:hover{border-color:var(--line)}
+.song-num{font-family:Anton,sans-serif;font-size:20px;color:var(--mut2);width:34px;text-align:center;flex:none}
+.song-main{flex:1;min-width:0}
+.song-title{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-sub{color:var(--mut);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;background:#1d1d1d;border:1px solid #2c2c2c;color:#cfcfcf;border-radius:999px;
+  padding:2px 9px;font-size:11px;font-weight:700;margin-left:8px;vertical-align:2px}
+.tag.lime{background:#1a2600;border-color:var(--lime-dim);color:var(--lime)}
+.energy{width:110px;flex:none}
+.energy .bar{height:7px;background:#222;border-radius:99px;overflow:hidden}
+.energy .bar i{display:block;height:100%;background:linear-gradient(90deg,#7ba300,var(--lime));border-radius:99px}
+.energy .lab{font-size:11px;color:var(--mut2);font-weight:700;margin-top:5px;letter-spacing:.05em;text-transform:uppercase}
+.clip{color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+.row-btns{display:flex;gap:6px;flex:none}
+.icon-btn{width:40px;height:40px;border-radius:12px;background:#181818;border:1px solid #2a2a2a;color:#fff;font-size:16px;display:grid;place-items:center;padding:0}
+.icon-btn:hover{border-color:var(--lime);color:var(--lime)}
+.icon-btn.play{background:var(--lime);color:#0a0a0a;border-color:var(--lime);font-weight:800}
+@media(max-width:640px){
+  .topbar-in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:2px}
+  .logo{font-size:22px}
+  .free-badge{font-size:11px;padding:3px 8px}
+  .owner-box{gap:7px;padding:5px 10px 5px 6px;border-radius:12px;min-height:40px}
+  .owner-avatar{width:28px;height:28px;font-size:15px}
+  .owner-name{font-size:12px}
+  .owner-handle{font-size:11px}
+  .topnav{flex-basis:100%;justify-content:space-between;margin-left:0}
+  .topnav button{padding:8px 10px;font-size:13px}
+  .big-cta{font-size:24px;padding:15px 26px;max-width:92vw}
+  .energy{display:none}.clip{display:none}.song-num{width:20px;font-size:15px}
+  .song-row{gap:9px;padding:12px}
+  .song-row .tag{display:none}
+  .icon-btn{width:36px;height:36px}
+  .row-btns{gap:5px}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sel-count{display:none}
+  .pick-card .t{font-size:21px}
+  .pick-card{padding:16px;min-height:92px}
+  .btn-next{padding:13px 26px;font-size:22px}
+}
+.request-box{background:var(--panel);border:2px dashed var(--line);border-radius:var(--radius);padding:20px;margin:24px 0}
+.request-box h3{margin:0 0 6px;font-size:24px}
+.request-box p{color:var(--mut);font-size:14px;margin:0 0 14px;line-height:1.55}
+.request-row{display:flex;gap:10px;flex-wrap:wrap}
+.request-row input{flex:1;min-width:200px;background:#0a0a0a;border:2px solid var(--line);border-radius:14px;color:#fff;padding:13px 16px;font-size:16px;outline:none}
+.request-row input:focus{border-color:var(--lime)}
+
+/* ---------- player ---------- */
+.ticker{overflow:hidden;border-top:1px solid #1c1c1c;border-bottom:1px solid #1c1c1c;padding:9px 0;margin:0 0 22px;white-space:nowrap}
+.ticker-in{display:inline-block;animation:tick 26s linear infinite;color:var(--lime);font-family:Anton,sans-serif;
+  font-size:17px;letter-spacing:.08em;text-transform:uppercase}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-in{animation:none}.disc.spin{animation:none!important}}
+.now-label{color:var(--lime);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.now-title{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:8px 0 6px}
+.now-artist{color:var(--mut);font-size:16px;margin:0 0 20px}
+.decks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:18px}
+.deck{background:var(--panel);border:2px solid #242424;border-radius:var(--radius);padding:18px;display:flex;gap:16px;align-items:center;min-width:0}
+.deck.live{border-color:var(--lime)}
+.deck .deck-lab{font-family:Anton,sans-serif;color:var(--mut2);font-size:15px;letter-spacing:.1em}
+.deck.live .deck-lab{color:var(--lime)}
+.deck .deck-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.deck .deck-sub{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.disc{width:74px;height:74px;border-radius:50%;flex:none;position:relative;
+  background:radial-gradient(circle at center,#0a0a0a 0 12px,var(--lime) 13px 20px,#161616 21px 100%);
+  border:2px solid #2c2c2c;display:grid;place-items:center}
+.disc::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed #333}
+.disc span{font-family:Anton,sans-serif;font-size:15px;color:#0a0a0a;background:var(--lime);border-radius:50%;
+  width:34px;height:34px;display:grid;place-items:center;z-index:1}
+.disc.spin{animation:spin 2.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){.decks{grid-template-columns:1fr}.disc{width:60px;height:60px}}
+.video-box{position:relative;background:#000;border:2px solid #242424;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9}
+.video-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.no-video{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;
+  background:radial-gradient(ellipse at 50% 120%,#1c2b00 0%,#070707 62%)}
+.no-video .nv-title{font-size:clamp(26px,5vw,44px);line-height:1.05}
+.no-video p{color:var(--mut);margin:0;font-size:14px;max-width:440px;line-height:1.55}
+.yt-open{background:var(--lime);color:#0a0a0a;border-radius:14px;padding:13px 26px;font-weight:800;text-decoration:none;display:inline-block}
+.wave-wrap{margin:18px 0 6px}
+#wave{width:100%;height:64px;display:block;cursor:pointer;border-radius:12px;background:#0a0a0a;border:1px solid #1e1e1e}
+.time-row{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;font-weight:600;margin-top:8px;font-variant-numeric:tabular-nums}
+.time-row .mode{color:var(--lime)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 8px}
+.ctl{background:var(--panel2);border:2px solid var(--line);color:#fff;border-radius:16px;padding:12px 20px;font-weight:700;font-size:15px}
+.ctl:hover{border-color:var(--line2)}
+.ctl.on{border-color:var(--lime);color:var(--lime)}
+.ctl.play-main{background:var(--lime);border-color:var(--lime);color:#0a0a0a;font-family:Anton,sans-serif;
+  font-size:24px;letter-spacing:.04em;text-transform:uppercase;padding:13px 38px}
+.ctl.end{margin-left:auto;border-color:#4a2222;color:#ff8a8a}
+.ctl.end:hover{border-color:#ff4d4d;color:#ff6b6b}
+.vol{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;font-weight:700}
+.vol input[type=range]{accent-color:var(--lime);width:110px;height:40px}
+.queue-head{font-size:26px;margin:30px 0 14px}
+.queue-head span{color:var(--lime)}
+.song-row.current{border-color:var(--lime);background:#101800}
+.song-row.done{opacity:.45}
+
+/* ---------- lists / saved ---------- */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 18px}
+.tab{background:var(--panel);border:2px solid var(--line);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700}
+.tab.on{background:var(--lime);border-color:var(--lime);color:#0a0a0a}
+.empty{background:var(--panel);border:2px dashed var(--line);border-radius:var(--radius);padding:34px 24px;text-align:center;color:var(--mut);line-height:1.6}
+.empty .display{color:#fff;font-size:28px;display:block;margin-bottom:8px}
+
+/* ---------- footer / modal ---------- */
+footer{border-top:1px solid #1c1c1c;margin-top:70px;padding:28px 0 90px;color:var(--mut);font-size:14px;line-height:2}
+footer button{background:none;border:0;color:var(--mut);text-decoration:underline;padding:6px 4px;min-height:36px;font-size:14px}
+footer button:hover{color:#fff}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:80;display:grid;place-items:center;padding:18px}
+.modal{background:#101010;border:2px solid var(--line);border-radius:24px;max-width:480px;width:100%;padding:28px;max-height:88dvh;overflow:auto}
+.modal h3{font-size:32px;margin:0 0 10px;line-height:1.05}
+.modal h3 span{color:var(--lime)}
+.modal p{color:var(--mut);line-height:1.65;font-size:15px}
+.modal input{width:100%;background:#0a0a0a;border:2px solid var(--line);border-radius:14px;color:#fff;padding:14px 16px;font-size:16px;margin:10px 0;outline:none}
+.modal input:focus{border-color:var(--lime)}
+.modal-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--lime);color:#0a0a0a;font-weight:800;border-radius:999px;padding:13px 26px;z-index:90;
+  box-shadow:0 12px 34px rgba(0,0,0,.55);max-width:92vw;text-align:center;font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <button class="logo" id="logoBtn" aria-label="BAJAO home">BAJAO<b>.</b></button>
+    <span class="free-badge" id="freeBadge">Pehla set FREE</span>
+    <a class="owner-box" href="https://www.instagram.com/meghraj_____13/" target="_blank" rel="noopener" aria-label="Meghraj_____13 ka Instagram kholo">
+      <span class="owner-avatar" aria-hidden="true">M</span>
+      <span class="owner-text">
+        <span class="owner-name">Meghraj_____13</span>
+        <span class="owner-handle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
+          @meghraj_____13
+        </span>
+      </span>
+    </a>
+    <nav class="topnav">
+      <button id="navSetup">Party banao</button>
+      <button id="navLists">Song lists</button>
+      <button id="navSaved">Saved sets</button>
+    </nav>
+  </div>
+</header>
+
+<!-- SPLASH -->
+<section id="view-splash">
+  <div id="splash">
+    <h1 class="display">BAJAO</h1>
+    <p class="splash-sub display">Party ka DJ, ready hai.</p>
+    <p class="splash-line display" id="splashLine">DJ aa gaya.</p>
+    <p class="splash-desc">Room batao, set banta hai — Hindi, Punjabi aur har bhasha ke party gaane,
+      seedha hook se shuru, ek ke baad ek mix hote hue.
+      <button id="splashLists">Song lists dekho</button></p>
+    <button class="big-cta" id="startBtn">Party shuru karo →</button>
+    <div class="splash-stats" id="splashStats"></div>
+  </div>
+</section>
+
+<!-- WIZARD -->
+<section id="view-wizard" class="hidden">
+  <div class="wrap">
+    <div class="progress"><i id="progBar" style="width:20%"></i></div>
+    <div class="step-meta"><span id="stepLab">Step 1 / 5</span><span id="stepName">Bhasha</span></div>
+    <h2 class="q-title display" id="qTitle"></h2>
+    <p class="q-hint" id="qHint"></p>
+    <div id="qBody"></div>
+    <div class="wizard-foot">
+      <button class="btn-back" id="backBtn">← Back</button>
+      <span class="sel-count" id="selCount"></span>
+      <button class="btn-next" id="nextBtn">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section id="view-review" class="hidden">
+  <div class="wrap">
+    <div class="set-head"><h2 class="display">Tumhara <span>set</span> ready hai</h2></div>
+    <p class="set-summary" id="setSummary"></p>
+    <div class="toolbar">
+      <button class="tool-btn primary" id="startPartyBtn">▶ Party chalao</button>
+      <button class="tool-btn" id="shuffleBtn">↻ Naya shuffle</button>
+      <button class="tool-btn" id="changeAnsBtn">Jawab badlo</button>
+      <button class="tool-btn" id="saveSetBtn">Set save karo</button>
+      <button class="tool-btn" id="downloadBtn">List download karo</button>
+    </div>
+    <div id="reviewList"></div>
+    <div class="request-box">
+      <h3 class="display">Gaana farmaish karo</h3>
+      <p>Koi khaas gaana chahiye? Naam likho — set ke aakhir me jud jayega, aur party ke beech me bhi farmaish chalegi.</p>
+      <div class="request-row">
+        <input id="reqInput" type="text" placeholder="Jaise: Kala Chashma, Brown Munde, Rowdy Baby…" aria-label="Gaane ka naam">
+        <button class="tool-btn primary" id="reqAddBtn">+ Jodo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYER -->
+<section id="view-player" class="hidden">
+  <div class="ticker" aria-hidden="true"><div class="ticker-in" id="tickerIn"></div></div>
+  <div class="wrap">
+    <div class="now-label" id="nowLabel">Ab baj raha hai · Hook clip</div>
+    <h2 class="now-title display" id="nowTitle">—</h2>
+    <p class="now-artist" id="nowArtist">—</p>
+
+    <div class="decks">
+      <div class="deck live" id="deckA">
+        <div class="disc spin" id="discA"><span>A</span></div>
+        <div style="min-width:0">
+          <div class="deck-lab">DECK A · LIVE</div>
+          <div class="deck-title" id="deckATitle">—</div>
+          <div class="deck-sub" id="deckASub">—</div>
+        </div>
+      </div>
+      <div class="deck" id="deckB">
+        <div class="disc" id="discB"><span>B</span></div>
+        <div style="min-width:0">
+          <div class="deck-lab">DECK B · NEXT</div>
+          <div class="deck-title" id="deckBTitle">—</div>
+          <div class="deck-sub" id="deckBSub">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-box" id="videoBox">
+      <div id="ytHolder"></div>
+      <div class="no-video hidden" id="noVideo">
+        <div class="nv-title display" id="nvTitle">—</div>
+        <p>Ye gaana YouTube par khulega. Hook ka time neeche chal raha hai — time khatm hote hi DJ agla gaana laga dega.</p>
+        <a class="yt-open" id="nvLink" href="#" target="_blank" rel="noopener">YouTube par bajao ↗</a>
+      </div>
+    </div>
+
+    <div class="wave-wrap">
+      <canvas id="wave" width="1000" height="64" aria-label="Gaane me aage-peeche jaane ke liye waveform par tap karo"></canvas>
+      <div class="time-row">
+        <span id="timeNow">0:00</span>
+        <span class="mode" id="modeLab">Hook clip · sabse best hissa</span>
+        <span id="timeEnd">0:00</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ctl" id="prevBtn" aria-label="Pichla gaana">⏮</button>
+      <button class="ctl play-main" id="playBtn">❚❚ Pause</button>
+      <button class="ctl" id="skipBtn">Skip ⏭</button>
+      <button class="ctl" id="restartBtn">↺ Hook se phir</button>
+      <button class="ctl" id="fullBtn">Poora gaana</button>
+      <label class="vol">Volume <input type="range" id="volRange" min="0" max="100" value="90" aria-label="Volume"></label>
+      <button class="ctl end" id="endBtn">Party khatm karo</button>
+    </div>
+
+    <div class="request-box">
+      <h3 class="display">Agla gaana farmaish karo</h3>
+      <p>Naam likho, ye gaana queue me sabse aage lag jayega — chal raha gaana khatm hote hi yahi bajega.</p>
+      <div class="request-row">
+        <input id="nextReqInput" type="text" placeholder="Agla gaana kaunsa?" aria-label="Agla gaana">
+        <button class="tool-btn primary" id="nextReqBtn">Play next +</button>
+      </div>
+    </div>
+
+    <h3 class="queue-head display">Up next <span>queue</span></h3>
+    <div id="queueList"></div>
+  </div>
+</section>
+
+<!-- SONG LISTS -->
+<section id="view-lists" class="hidden">
+  <div class="wrap">
+    <div class="set-head"><h2 class="display">Song <span>lists</span></h2></div>
+    <p class="set-summary">Bhasha ya mood chuno, poori list dekho, aur ek tap me usi list ko party set bana kar chalao. Har gaana hook se shuru hota hai.</p>
+    <div class="tabs">
+      <button class="tab on" id="tabLang">Bhasha ke hisaab se</button>
+      <button class="tab" id="tabKind">Mood ke hisaab se</button>
+    </div>
+    <div class="chips" id="listChips"></div>
+    <div class="toolbar" style="margin-top:24px">
+      <button class="tool-btn primary" id="playListBtn">▶ Is list ko set bana kar chalao</button>
+      <span class="sel-count" id="listCount"></span>
+    </div>
+    <div id="listSongs"></div>
+  </div>
+</section>
+
+<!-- SAVED -->
+<section id="view-saved" class="hidden">
+  <div class="wrap">
+    <div class="set-head"><h2 class="display">Saved <span>sets</span></h2></div>
+    <p class="set-summary">Jo set pasand aaya, use yahan save karke phir se chalao. Saved sets is tab me rehte hain — hamesha ke liye rakhna ho to list download kar lo.</p>
+    <div id="savedList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Gaane YouTube ke through bajte hain ·
+      <button data-info="lists">Song lists</button> ·
+      <button data-info="privacy">Privacy</button> ·
+      <button data-info="terms">Terms</button> ·
+      <button data-info="payments">Payments</button> ·
+      <button data-info="contact">Contact</button>
+    </div>
+    <div>BAJAO — party ka DJ, ready hai. Hook se shuru, bina ruke.</div>
+  </div>
+</footer>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+"use strict";
+/* ================= DATA =================
+   [title, artist, language, kinds, energy(0-100), hookStartSec, hookEndSec, youtubeId]
+   youtubeId khaali ho to gaana YouTube search se khulta hai. */
+var SONGS = [
+/* ---- HINDI ---- */
+["Kala Chashma","Badshah, Neha Kakkar","Hindi","dance,party,sangeet,wedding",96,38,78,"k4yXQkG2s1E"],
+["Kar Gayi Chull","Badshah, Amaal Mallik","Hindi","dance,party,workout",94,32,72,"NTHz9ephYTw"],
+["London Thumakda","Labh Janjua, Neha Kakkar","Hindi","dance,sangeet,wedding,party",92,45,85,"udra3Mfw2oo"],
+["Gallan Goodiyaan","Shankar Mahadevan, Yashita Sharma","Hindi","dance,wedding,sangeet,party",90,52,92,"jCEdTq3j-0U"],
+["Badtameez Dil","Benny Dayal","Hindi","dance,party,road",93,40,80,"II2EO3Nw4m0"],
+["Abhi Toh Party Shuru Hui Hai","Badshah, Aastha Gill","Hindi","party,dance,workout",95,28,68,"8LZgzAZ2lpQ"],
+["Badri Ki Dulhania","Dev Negi, Neha Kakkar, Monali Thakur","Hindi","dance,sangeet,wedding",91,35,75,"1YBl3Zbt80A"],
+["Aankh Marey","Mika Singh, Neha Kakkar, Kumar Sanu","Hindi","dance,party,retro",94,30,70,"_KhQT-LGb-4"],
+["Dilbar","Neha Kakkar, Dhvani Bhanushali, Ikka","Hindi","dance,party",90,42,82,"JFcgOboQZ08"],
+["Coca Cola","Tony Kakkar, Neha Kakkar","Hindi","dance,party,road",89,36,76,"_cPHiwPqbqo"],
+["Ghungroo","Arijit Singh, Shilpa Rao","Hindi","dance,party,chill",82,55,95,"qFkNATtc3mc"],
+["Bom Diggy Diggy","Zack Knight, Jasmin Walia","Hindi","dance,party,workout",93,33,73,"yIIGQB6EMAM"],
+["Balam Pichkari","Vishal Dadlani, Shalmali Kholgade","Hindi","dance,party,sangeet",92,48,88,"0WtRNGubWGA"],
+["Desi Girl","Sunidhi Chauhan, Vishal Dadlani","Hindi","dance,sangeet,wedding,retro",90,50,90,"wDIrpvH8MzE"],
+["Sheila Ki Jawani","Sunidhi Chauhan, Vishal Dadlani","Hindi","dance,party,retro",91,44,84,"ZTmF2v59CtI"],
+["Chittiyaan Kalaiyaan","Kanika Kapoor, Meet Bros","Hindi","dance,sangeet,wedding",88,40,80,"zpsVpnvFfZQ"],
+["Blue Eyes","Yo Yo Honey Singh","Hindi","party,dance,retro",89,52,92,"NbyHNASFi6U"],
+["Dheere Dheere","Yo Yo Honey Singh","Hindi","chill,romantic,road",70,58,98,"nCD2hj6zJEc"],
+["Swag Se Swagat","Vishal Dadlani, Neha Bhasin","Hindi","dance,party",90,46,86,"xmU0s2QtaEY"],
+["Dil Diyan Gallan","Atif Aslam","Hindi","romantic,chill,wedding",62,60,100,"SAcpESN_Fk4"],
+["Nashe Si Chadh Gayi","Arijit Singh","Hindi","dance,party,chill",85,54,94,"Wd2B8OAotU8"],
+["The Breakup Song","Arijit Singh, Badshah, Jonita Gandhi","Hindi","dance,party,road",88,42,82,"kd5KqlmcHNo"],
+["Malhari","Vishal Dadlani","Hindi","dance,workout,party",94,38,78,"l_MyUGq7pgs"],
+["Vaaste","Dhvani Bhanushali, Nikhil D'Souza","Hindi","romantic,chill,road",66,48,88,"BBAyRBTfsOU"],
+["Bekhayali","Sachet Tandon","Hindi","romantic,chill",72,62,102,"VOLKJJvfAbg"],
+["Kesariya","Arijit Singh","Hindi","romantic,chill,wedding,road",68,56,96,"BddP6PYo2gs"],
+["Jhoome Jo Pathaan","Arijit Singh, Sukriti Kakar","Hindi","dance,party",92,40,80,"YxWlaYCA8MU"],
+["What Jhumka?","Arijit Singh, Jonita Gandhi","Hindi","dance,sangeet,wedding,retro",91,36,76,"87JIOAX3njM"],
+["Chaleya","Arijit Singh, Shilpa Rao","Hindi","romantic,chill,dance",78,50,90,"VAdGW7QDJiU"],
+["Husn","Anuv Jain","Hindi","chill,romantic,road",58,64,104,"gJLVTKhTnog"],
+["Pasoori","Ali Sethi, Shae Gill","Hindi","chill,road,party",80,58,98,"5Eqb_-j3FDA"],
+["Afreen Afreen","Rahat Fateh Ali Khan, Momina Mustehsan","Hindi","chill,romantic,retro",60,70,110,"kw4tT7SCmaY"],
+["Bulleya","Papon","Hindi","chill,road,romantic",74,54,94,"_51KXfwcPMs"],
+["Saturday Saturday","Indeep Bakshi, Badshah","Hindi","party,dance,workout",93,34,74,""],
+["Nachde Ne Saare","Jasleen Royal, Harshdeep Kaur","Hindi","sangeet,wedding,dance",87,44,84,""],
+["Cutiepie","Pardeep Singh Sran, Nakash Aziz","Hindi","dance,party,sangeet",90,38,78,""],
+["Morni Banke","Guru Randhawa, Neha Kakkar","Hindi","dance,sangeet,party",91,36,76,""],
+["Kamariya","Aastha Gill, Divya Kumar","Hindi","dance,party,sangeet",92,40,80,""],
+["Tamma Tamma Again","Bappi Lahiri, Anuradha Paudwal, Badshah","Hindi","dance,retro,party,sangeet",93,42,82,""],
+["High Heels","Jaz Dhami, Yo Yo Honey Singh","Hindi","dance,party",90,38,78,""],
+["Lungi Dance","Yo Yo Honey Singh","Hindi","dance,party,retro",92,44,84,""],
+["Munni Badnaam Hui","Mamta Sharma, Aishwarya","Hindi","dance,retro,party",91,46,86,""],
+["Baby Doll","Kanika Kapoor","Hindi","dance,party",89,40,80,""],
+["Nagada Sang Dhol","Shreya Ghoshal, Osman Mir","Hindi","dance,sangeet,wedding",90,52,92,""],
+["Chammak Challo","Akon, Hamsika Iyer","Hindi","dance,party,retro",91,48,88,""],
+["Tauba Tauba","Karan Aujla","Hindi","dance,party",93,34,74,""],
+["Jai Jai Shivshankar","Vishal Dadlani, Benny Dayal","Hindi","dance,party,workout",95,36,76,""],
+["Illegal Weapon 2.0","Jasmine Sandlas, Garry Sandhu","Hindi","dance,party",92,32,72,""],
+["Muqabla","Yash Narvekar, Parampara Thakur","Hindi","dance,party,retro",91,40,80,""],
+["Garmi","Badshah, Neha Kakkar","Hindi","dance,party",90,34,74,""],
+/* ---- PUNJABI ---- */
+["Excuses","AP Dhillon, Gurinder Gill","Punjabi","party,chill,road",86,44,84,"vX2cDW8LUWk"],
+["Brown Munde","AP Dhillon, Gurinder Gill, Shinda Kahlon","Punjabi","party,dance,workout",92,38,78,"VNs_cCtdbPc"],
+["Lover","Diljit Dosanjh","Punjabi","party,dance,chill",88,42,82,"mH_LFkWxpI0"],
+["G.O.A.T.","Diljit Dosanjh","Punjabi","party,workout,road",90,46,86,"cl0a3i2wFcc"],
+["The Last Ride","Sidhu Moose Wala","Punjabi","chill,road,party",78,52,92,"6xoB4ZiKKn0"],
+["We Rollin","Shubh","Punjabi","party,workout,road",89,36,76,"RLhuPD2ASKE"],
+["3 Peg","Sharry Mann","Punjabi","party,dance,wedding",91,40,80,""],
+["Patiala Peg","Diljit Dosanjh","Punjabi","party,dance",92,38,78,""],
+["High Rated Gabru","Guru Randhawa","Punjabi","dance,party,road",90,42,82,""],
+["Lahore","Guru Randhawa","Punjabi","dance,party,chill",88,44,84,""],
+["Suit Suit","Guru Randhawa, Arjun","Punjabi","dance,party,sangeet",89,40,80,""],
+["Ban Ja Rani","Guru Randhawa","Punjabi","romantic,chill,road",72,50,90,""],
+["Slowly Slowly","Guru Randhawa, Pitbull","Punjabi","dance,party",91,36,76,""],
+["Lehenga","Jass Manak","Punjabi","dance,party,sangeet",90,38,78,""],
+["Prada","Jass Manak","Punjabi","party,chill,road",85,44,84,""],
+["Titliaan","Harrdy Sandhu, Afsana Khan","Punjabi","romantic,chill",70,54,94,""],
+["Bijlee Bijlee","Harrdy Sandhu","Punjabi","dance,party",92,34,74,""],
+["Naah","Harrdy Sandhu","Punjabi","dance,party,road",89,40,80,""],
+["Backbone","Harrdy Sandhu","Punjabi","romantic,chill,road",74,48,88,""],
+["Kya Baat Ay","Harrdy Sandhu","Punjabi","dance,party,sangeet",90,38,78,""],
+["Amplifier","Imran Khan","Punjabi","party,dance,retro,workout",93,42,82,""],
+["Bewafa","Imran Khan","Punjabi","chill,road,retro",76,52,92,""],
+["So High","Sidhu Moose Wala","Punjabi","party,workout,road",90,44,84,""],
+["No Love","Shubh","Punjabi","chill,road,party",82,46,86,""],
+["Cheques","Shubh","Punjabi","party,workout",89,38,78,""],
+["One Love","Shubh","Punjabi","chill,romantic,road",76,50,90,""],
+["Proper Patola","Diljit Dosanjh, Badshah, Aastha Gill","Punjabi","dance,party,sangeet",91,36,76,""],
+["Do You Know","Diljit Dosanjh","Punjabi","romantic,chill,dance",80,46,86,""],
+["5 Taara","Diljit Dosanjh","Punjabi","party,dance,wedding",90,40,80,""],
+["Mundian To Bach Ke","Panjabi MC","Punjabi","dance,party,retro,wedding",94,38,78,""],
+["Laung Laachi","Mannat Noor","Punjabi","romantic,wedding,chill",68,54,94,""],
+["Qismat","Ammy Virk","Punjabi","romantic,chill,road",70,56,96,""],
+["Angrezi Beat","Gippy Grewal, Yo Yo Honey Singh","Punjabi","dance,party,retro",92,40,80,""],
+["Car Nachdi","Gippy Grewal","Punjabi","dance,party,wedding",91,38,78,""],
+/* ---- ENGLISH ---- */
+["Shape of You","Ed Sheeran","English","dance,party,chill,road",86,48,88,"JGwWNGJdvx8"],
+["Uptown Funk","Mark Ronson, Bruno Mars","English","dance,party,workout",95,44,84,"OPf0YbXqDm0"],
+["Despacito","Luis Fonsi, Daddy Yankee","English","dance,party,road",92,52,92,"kJQP7kiw5Fk"],
+["Waka Waka","Shakira","English","dance,party,workout",93,46,86,"pRpeEdMmmQ0"],
+["Lean On","Major Lazer, DJ Snake, MØ","English","dance,party,workout",91,58,98,"YqeW9_5kURI"],
+["Cheap Thrills","Sia, Sean Paul","English","dance,party,chill",88,50,90,"nYh-n7EOtMA"],
+["Señorita","Shawn Mendes, Camila Cabello","English","chill,romantic,dance",80,44,84,"Pkh8UtuejGw"],
+["Havana","Camila Cabello, Young Thug","English","chill,dance,road",82,40,80,"HCjNJDNzw8Y"],
+["Perfect","Ed Sheeran","English","romantic,wedding,chill",60,62,102,"2Vv-BfVoq4g"],
+["Believer","Imagine Dragons","English","workout,party,road",92,54,94,"7wtfhZwyrcc"],
+["Faded","Alan Walker","English","dance,party,chill",87,62,102,"60ItHLz5WEA"],
+["Alone","Alan Walker","English","dance,party,road",88,56,96,"1-xGerv5FOk"],
+["Closer","The Chainsmokers, Halsey","English","chill,romantic,road",78,52,92,"PT2_F-1esPk"],
+["Blinding Lights","The Weeknd","English","dance,party,workout,road",91,44,84,"4NRXx6U8ABQ"],
+["Levitating","Dua Lipa, DaBaby","English","dance,party,chill",89,40,80,"TUVcZfQe-Kw"],
+["Stay","The Kid Laroi, Justin Bieber","English","dance,party,road",90,36,76,"kTJczUoc26U"],
+["Heat Waves","Glass Animals","English","chill,road,romantic",74,50,90,"mRD0-GxqHVo"],
+["As It Was","Harry Styles","English","chill,dance,road",82,42,82,"H5v3kku4y6Q"],
+["Flowers","Miley Cyrus","English","dance,party,chill",87,48,88,"G7KNmW9a75Y"],
+["Calm Down","Rema, Selena Gomez","English","dance,chill,party",88,46,86,"WcIcVapfqXw"],
+["Montero","Lil Nas X","English","dance,party",90,40,80,"6swmTBVI83k"],
+["Espresso","Sabrina Carpenter","English","dance,chill,party",86,38,78,"eVli-tstM5E"],
+["Dance Monkey","Tones and I","English","dance,party,road",89,44,84,""],
+["Senorita Zindagi","Farhan Akhtar, Hrithik Roshan, Abhay Deol","English","road,chill,party",80,52,92,""],
+["Counting Stars","OneRepublic","English","party,road,workout",88,50,90,""],
+["Demons","Imagine Dragons","English","chill,road,workout",80,56,96,""],
+["Thunder","Imagine Dragons","English","workout,party",90,44,84,""],
+["Memories","Maroon 5","English","chill,romantic,road",66,52,92,""],
+["Sugar","Maroon 5","English","dance,wedding,party",87,46,86,""],
+["Perfect Duet","Ed Sheeran, Beyoncé","English","romantic,wedding",62,60,100,""],
+/* ---- TAMIL ---- */
+["Rowdy Baby","Dhanush, Dhee","Tamil","dance,party,sangeet",94,42,82,"x6Q7c9RyMzk"],
+["Arabic Kuthu","Anirudh Ravichander, Jonita Gandhi","Tamil","dance,party,workout",95,40,80,"8FAUEv_E_xQ"],
+["Vaathi Coming","Anirudh Ravichander","Tamil","dance,party,workout",93,44,84,""],
+["Kaavaalaa","Shilpa Rao, Anirudh Ravichander","Tamil","dance,party",92,38,78,""],
+["Hukum","Anirudh Ravichander","Tamil","party,workout,dance",91,46,86,""],
+["Naa Ready","Anirudh Ravichander, Vijay","Tamil","dance,party",93,42,82,""],
+["Aaluma Doluma","Anirudh Ravichander, Badshah","Tamil","dance,party",92,40,80,""],
+["Appadi Podu","KK, Anuradha Sriram","Tamil","dance,retro,party",90,44,84,""],
+["Manmadha Raasa","Shankar Mahadevan","Tamil","dance,retro,party",91,42,82,""],
+["Ranjithame","Vijay, M. M. Manasi","Tamil","dance,party,sangeet",90,40,80,""],
+["Jimikki Ponnu","Anirudh Ravichander","Tamil","dance,sangeet,party",89,38,78,""],
+["Private Party","Anirudh Ravichander, Jonita Gandhi","Tamil","party,dance",90,36,76,""],
+["Jalabulajangu","Anirudh Ravichander","Tamil","dance,party",91,40,80,""],
+["Two Two Two","Anirudh Ravichander, Sunidhi Chauhan","Tamil","dance,party",89,38,78,""],
+/* ---- TELUGU ---- */
+["Butta Bomma","Armaan Malik","Telugu","dance,chill,party",87,48,88,"2mDCVzruYzQ"],
+["Oo Antava","Indravathi Chauhan","Telugu","dance,party",93,44,84,"u_wB6byrl5k"],
+["Srivalli","Javed Ali","Telugu","romantic,chill,dance",78,54,94,"hcMzwMrr1tE"],
+["Ramuloo Ramulaa","Anurag Kulkarni, Mangli","Telugu","dance,party,sangeet",93,40,80,""],
+["Samajavaragamana","Sid Sriram","Telugu","romantic,chill",70,58,98,""],
+["Kalaavathi","Sid Sriram","Telugu","romantic,chill,dance",76,52,92,""],
+["Inkem Inkem","Sid Sriram","Telugu","romantic,chill,road",68,56,96,""],
+["Vachinde","Madhu Priya","Telugu","dance,party,sangeet",90,42,82,""],
+["Pakka Local","Geetha Madhuri","Telugu","dance,party",92,40,80,""],
+["Top Lesi Poddi","Geetha Madhuri, Sravana Bhargavi","Telugu","dance,party",91,42,82,""],
+["Naatu Naatu","Rahul Sipligunj, Kaala Bhairava","Telugu","dance,party,workout",96,46,86,""],
+["Dhoom Dhaam","Mangli","Telugu","dance,party",90,38,78,""],
+/* ---- MARATHI ---- */
+["Zingaat","Ajay-Atul","Marathi","dance,party,wedding,sangeet",96,40,80,""],
+["Wajle Ki Bara","Bela Shende","Marathi","dance,sangeet,wedding",90,46,86,""],
+["Apsara Aali","Bela Shende, Ajay-Atul","Marathi","dance,sangeet,party",91,44,84,""],
+["Kombdi Palali","Anand Shinde, Vaishali Samant","Marathi","dance,party,retro",92,40,80,""],
+["Ye Go Ye Ye Maina","Vaishali Samant","Marathi","dance,retro,party",90,42,82,""],
+["Gulabi Sadi","Sanju Rathod","Marathi","dance,party",91,36,76,""],
+["Taambdi Chaamdi","Sanju Rathod","Marathi","dance,party",90,38,78,""],
+["Sairat Zaala Ji","Chinmayi, Ajay Gogavale","Marathi","romantic,chill",70,54,94,""],
+["Yad Lagla","Ajay Gogavale","Marathi","romantic,chill,road",72,56,96,""],
+["Bring It On","Ajay-Atul","Marathi","party,workout,dance",89,42,82,""],
+/* ---- BENGALI ---- */
+["Tumpa Sona","Partha Barua","Bengali","dance,party,wedding",90,42,82,""],
+["Kacha Badam","Bhuban Badyakar","Bengali","party,dance,road",85,38,78,""],
+["Lal Genda Phool","Bhoomi Band","Bengali","dance,party,retro",88,44,84,""],
+["Bolo Dugga Maiki","Nakash Aziz, Monali Thakur","Bengali","dance,party",89,40,80,""],
+["Jol Phoring","Lagnajita Chakraborty","Bengali","chill,romantic,road",66,52,92,""],
+["Tomake Chai","Arijit Singh","Bengali","romantic,chill",68,54,94,""],
+["Bhalobeshe Sokhi","Iman Chakraborty","Bengali","chill,romantic,retro",62,58,98,""],
+["Rongila","Folk Fusion","Bengali","dance,party,sangeet",87,42,82,""],
+["Monta Re","Raghu Dixit","Bengali","chill,road,party",80,48,88,""],
+["Pherari Mon","Anupam Roy","Bengali","chill,romantic,road",70,52,92,""],
+/* ---- GUJARATI / GARBA ---- */
+["Chogada","Darshan Raval, Asees Kaur","Gujarati","dance,party,sangeet,wedding",92,40,80,""],
+["Kamariya (Mitron)","Darshan Raval, DJ Chetas","Gujarati","dance,party,sangeet",91,38,78,""],
+["Udi Udi Jaye","Sukhwinder Singh, Bhoomi Trivedi","Gujarati","dance,sangeet,party",90,46,86,""],
+["Dholi Taro","Kavita Krishnamurthy, Vinod Rathod","Gujarati","dance,sangeet,wedding,retro",89,48,88,""],
+["Shubharambh","Shruti Pathak, Divya Kumar","Gujarati","sangeet,wedding,dance",86,50,90,""],
+["Khalasi","Aditya Gadhvi, Achint","Gujarati","chill,road,party",82,52,92,""],
+["Ranglo","Kinjal Dave","Gujarati","dance,party,sangeet",90,40,80,""],
+["Char Bangdi Vadi Gadi","Kinjal Dave","Gujarati","dance,party",89,38,78,""],
+["Mane Lai Ja","Jigardan Gadhavi","Gujarati","romantic,chill",70,52,92,""],
+["Garba Mashup","Falguni Pathak","Gujarati","dance,sangeet,wedding,party",93,44,84,""],
+/* ---- KANNADA ---- */
+["Ra Ra Rakkamma","Nakash Aziz, Sunidhi Chauhan","Kannada","dance,party",93,40,80,""],
+["Singara Siriye","Vijay Prakash","Kannada","dance,party,chill",88,46,86,""],
+["Varaha Roopam","Sai Vignesh","Kannada","chill,party,workout",86,54,94,""],
+["Karabuu","Chandan Shetty","Kannada","dance,party",91,38,78,""],
+["Chuttu Chuttu","Shreya Ghoshal","Kannada","dance,party,sangeet",89,40,80,""],
+["Feel the Power","Yuva Rajkumar","Kannada","party,workout,dance",90,42,82,""],
+["Dwapara","Arjun Janya","Kannada","romantic,chill",72,52,92,""],
+["Bombe Helutaithe","Vijay Prakash","Kannada","chill,road,romantic",74,50,90,""],
+["Jagave Neenu","Sonu Nigam","Kannada","romantic,chill",68,54,94,""],
+["Tagaru Banthu Tagaru","Anthony Daasan","Kannada","dance,party",92,40,80,""],
+/* ---- MALAYALAM ---- */
+["Jimikki Kammal","Vineeth Sreenivasan","Malayalam","dance,party,sangeet",90,44,84,""],
+["Illuminati","Dabzee, Sushin Shyam","Malayalam","party,dance,workout",92,40,80,""],
+["Arjunaru Villu","Dabzee","Malayalam","party,dance",91,38,78,""],
+["Manavaalan Thug","Dabzee, SA","Malayalam","party,dance,workout",92,40,80,""],
+["Kalyana Kacheri","Dabzee","Malayalam","dance,party,wedding",90,40,80,""],
+["K For Kurukku","Vishnu Vijay","Malayalam","chill,dance,road",84,44,84,""],
+["Darshana","Hesham Abdul Wahab, Darshana Rajendran","Malayalam","romantic,chill",70,52,92,""],
+["Minnaminunge","K. S. Harisankar","Malayalam","chill,romantic",64,54,94,""],
+["Entammede Jimikki Kammal","Vineeth Sreenivasan","Malayalam","dance,sangeet,party",89,44,84,""],
+["Malare","Vijay Yesudas","Malayalam","romantic,chill,road",68,56,96,""],
+/* ---- BHOJPURI ---- */
+["Lollipop Lagelu","Pawan Singh","Bhojpuri","dance,party,wedding",94,40,80,""],
+["Raate Diya Buta Ke","Pawan Singh","Bhojpuri","dance,party",92,42,82,""],
+["Palang Sagwan Ke","Khesari Lal Yadav, Priyanka Singh","Bhojpuri","dance,party",91,40,80,""],
+["Hello Kaun","Ritesh Pandey, Sneh Upadhya","Bhojpuri","dance,party,road",90,38,78,""],
+["Piyawa Se Pahile","Khesari Lal Yadav","Bhojpuri","dance,party,sangeet",90,42,82,""],
+["Neel Kamal","Pawan Singh, Shilpi Raj","Bhojpuri","dance,party",91,40,80,""],
+["Lagelu Jahar","Pawan Singh, Shilpi Raj","Bhojpuri","dance,party",92,38,78,""],
+["Chhalakata Hamro Jawaniya","Pawan Singh","Bhojpuri","dance,party,retro",91,44,84,""],
+["Saj Ke Sawar Ke","Khesari Lal Yadav","Bhojpuri","dance,sangeet,party",90,40,80,""],
+["Dhaniya Tohar","Pawan Singh","Bhojpuri","romantic,dance,chill",80,46,86,""],
+["Kamariya Hila Rahi Hai","Pawan Singh, Payal Dev","Bhojpuri","dance,party",93,38,78,""],
+["Tuntun Yadav DJ Song","Tuntun Yadav","Bhojpuri","dance,party,workout",92,36,76,""],
+/* ---- HARYANVI ---- */
+["Desi Desi","Raju Punjabi, KD","Haryanvi","dance,party,wedding",92,40,80,""],
+["Teri Aakhya Ka Yo Kajal","Sapna Choudhary, DC Madana","Haryanvi","dance,party,sangeet",91,42,82,""],
+["Solid Body","Raju Punjabi","Haryanvi","dance,party,workout",90,38,78,""],
+["Chatak Matak","Renuka Panwar","Haryanvi","dance,party",91,36,76,""],
+["52 Gaj Ka Daman","Renuka Panwar","Haryanvi","dance,party,sangeet",92,38,78,""],
+["Gajban Pani Ne Chali","Vishvajeet Choudhary","Haryanvi","dance,retro,party",89,44,84,""],
+["Gypsy","GD Kaur, Pranjal Dahiya","Haryanvi","dance,party",90,38,78,""],
+["Illegal","Masoom Sharma","Haryanvi","party,workout,dance",90,40,80,""],
+["Jale","Sapna Choudhary","Haryanvi","dance,party",91,40,80,""],
+["Bahu Kale Ki","Sapna Choudhary","Haryanvi","dance,sangeet,wedding",89,42,82,""],
+/* ---- RAJASTHANI ---- */
+["Morni","Shubha Mudgal, Ila Arun","Rajasthani","dance,party,retro",88,46,86,""],
+["Kesariya Balam","Allah Jilai Bai","Rajasthani","chill,retro,wedding",64,56,96,""],
+["Padharo Mhare Des","Folk Artists","Rajasthani","sangeet,wedding,chill",72,50,90,""],
+["Ghoomar","Shreya Ghoshal, Swaroop Khan","Rajasthani","dance,sangeet,wedding",90,48,88,""],
+["Chaudhary","Mame Khan","Rajasthani","chill,road,party",82,50,90,""],
+["Banno","Brijesh Shandilya, Swati Sharma","Rajasthani","dance,sangeet,wedding",89,42,82,""],
+["Lehanga","Jass Manak Style Rajasthani Mix","Rajasthani","dance,party",88,40,80,""],
+["Mhari Re Mangetar","Rajasthani Folk","Rajasthani","dance,sangeet,party",87,42,82,""],
+["Kajra Mohabbat Wala Mix","Folk Fusion","Rajasthani","retro,dance,party",86,44,84,""],
+["Gorband","Folk Artists","Rajasthani","sangeet,wedding,dance",84,46,86,""]
+];
+
+var LANGUAGES = ["Hindi","Punjabi","English","Tamil","Telugu","Marathi","Bengali","Gujarati","Kannada","Malayalam","Bhojpuri","Haryanvi","Rajasthani"];
+var LANG_HINT = {Hindi:"Bollywood dhamaka",Punjabi:"Bhangra + pop",English:"Global hits",Tamil:"Kollywood kuthu",Telugu:"Tollywood mass",Marathi:"Zingaat wali energy",Bengali:"Kolkata vibes",Gujarati:"Garba / Gujarati",Kannada:"Sandalwood hits",Malayalam:"Mollywood groove",Bhojpuri:"DJ par sabse zyada",Haryanvi:"Sapna Choudhary style",Rajasthani:"Ghoomar + folk"};
+var KINDS = [
+  ["dance","Dance","Nachne wale gaane"],
+  ["party","Party","Full volume, full masti"],
+  ["chill","Chill","Halki, sukoon wali"],
+  ["romantic","Romantic","Dil wali feeling"],
+  ["retro","Retro","Purane golden gaane"],
+  ["wedding","Wedding","Shaadi-byaah special"],
+  ["workout","Workout","Gym wali energy"],
+  ["road","Road Trip","Gaadi me bajne wale"],
+  ["sangeet","Sangeet","Sangeet night ke liye"]
+];
+var STAGES = [
+  ["warmup","Warm-up","Party abhi shuru hui hai — halke se garam karo"],
+  ["rising","Rising","Log jama ho gaye hain — energy badhao"],
+  ["peak","Peak Energy","Sab dance floor par hain — full dhamaka"]
+];
+var SIZES = [
+  ["2-5","2–5 log","Chhoti si mehfil"],
+  ["5-10","5–10 log","Ghar wali party"],
+  ["10-20","10–20 log","Poora gang"],
+  ["20+","20+ log","Badi party, bada floor"]
+];
+var TICKER_LINES = ["Hook se shuru","DJ rukne wala nahi","Haath upar","Agla gaana aur bada","Party abhi baaki hai","Volume full karo","Dance floor khaali nahi hona chahiye","Farmaish chalegi"];
+var SPLASH_LINES = ["DJ aa gaya.","Hook se shuru.","Party rukne wali nahi.","Room batao, set ready.","Volume full karo."];
+
+function songObj(a){return {title:a[0],artist:a[1],lang:a[2],kinds:a[3].split(","),energy:a[4],hookStart:a[5],hookEnd:a[6],yt:a[7]||""};}
+var LIBRARY = SONGS.map(songObj);
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function $(id){return document.getElementById(id);}
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function ytSearchUrl(song){return "https://www.youtube.com/results?search_query="+encodeURIComponent(song.title+" "+song.artist+" official video");}
+
+/* ================= STATE ================= */
+var answers = {langs:new Set(["Hindi","Punjabi"]), kinds:new Set(["dance","party"]), artists:new Set(), stage:"rising", size:"5-10"};
+var step = 1;
+var setList = [];
+var savedSets = [];
+var freeSetUsed = false;
+var pendingAfterGate = null;
+var listMode = "lang", listSel = "Hindi";
+
+/* player state */
+var queue = [], qIndex = 0, isPlaying = false, fullMode = false;
+var ytPlayer = null, ytReady = false, ytTimer = null, clipTimer = null, clipElapsed = 0, lastTick = 0;
+var partyStartedOnce = false;
+
+function toast(msg){
+  $("toastRoot").innerHTML = '<div class="toast">'+esc(msg)+'</div>';
+  setTimeout(function(){$("toastRoot").innerHTML="";}, 3200);
+}
+function showView(name){
+  ["splash","wizard","review","player","lists","saved"].forEach(function(v){
+    $("view-"+v).classList.toggle("hidden", v!==name);
+  });
+  $("navSetup").classList.toggle("on", name==="wizard"||name==="review"||name==="player");
+  $("navLists").classList.toggle("on", name==="lists");
+  $("navSaved").classList.toggle("on", name==="saved");
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function updateFreeBadge(){
+  var b=$("freeBadge");
+  if(freeSetUsed){b.textContent="Guest mode";b.classList.add("used");}
+  else{b.textContent="Pehla set FREE";b.classList.remove("used");}
+}
+
+/* ================= SPLASH ================= */
+(function(){
+  var langs=LANGUAGES.length;
+  $("splashStats").innerHTML =
+    "<span><b>"+LIBRARY.length+"</b>gaane ready</span>"+
+    "<span><b>"+langs+"</b>bhashayein</span>"+
+    "<span><b>30</b>gaano ka set</span>"+
+    "<span><b>Hook</b>se har gaana shuru</span>";
+  var i=0;
+  setInterval(function(){
+    var el=$("splashLine"); if(!el || $("view-splash").classList.contains("hidden")) return;
+    el.classList.add("fade");
+    setTimeout(function(){ i=(i+1)%SPLASH_LINES.length; el.textContent=SPLASH_LINES[i]; el.classList.remove("fade"); },360);
+  },2600);
+})();
+
+/* ================= WIZARD ================= */
+var STEP_DEFS = [
+  {name:"Bhasha", title:'Kaunsi <span>bhasha</span> chalegi?', hint:"Ek ya zyada chuno. DJ inhi bhashao ke gaano se set banayega — Hindi-Punjabi sabse zyada chalta hai."},
+  {name:"Mood", title:'Party ka <span>mood</span> kya hai?', hint:"Dance, chill, shaadi, sangeet — jo mood hai wo chuno, ek se zyada bhi chalega."},
+  {name:"Pasandeeda kalakaar", title:'Koi <span>favourite</span> kalakaar?', hint:"Optional hai. Naam search karke chuno, unke gaane set me aage rakhe jayenge. Nahi chahiye to seedha Next dabao."},
+  {name:"Party stage", title:'Party <span>kahan</span> tak pahunchi?', hint:"Abhi shuru hui hai ya sab dance floor par hain? Energy usi hisaab se set hogi."},
+  {name:"Kitne log", title:'Kitne <span>log</span> hain party me?', hint:"Bheed zyada, energy zyada. DJ set ko crowd ke hisaab se garam rakhega."}
+];
+
+function renderStep(){
+  var def = STEP_DEFS[step-1];
+  $("progBar").style.width = (step*20)+"%";
+  $("stepLab").textContent = "Step "+step+" / 5";
+  $("stepName").textContent = def.name;
+  $("qTitle").innerHTML = def.title;
+  $("qHint").textContent = def.hint;
+  $("backBtn").style.visibility = step===1 ? "hidden" : "visible";
+  $("nextBtn").innerHTML = step===5 ? "Set banao ⚡" : "Next →";
+  var body = $("qBody"); body.innerHTML="";
+
+  if(step===1){
+    var grid=document.createElement("div"); grid.className="card-grid";
+    LANGUAGES.forEach(function(lang){
+      var count=LIBRARY.filter(function(s){return s.lang===lang;}).length;
+      var b=document.createElement("button");
+      b.className="pick-card"+(answers.langs.has(lang)?" sel":"");
+      b.setAttribute("aria-pressed", answers.langs.has(lang));
+      b.innerHTML='<span class="tick">'+(answers.langs.has(lang)?"✓":"")+'</span><span class="t">'+esc(lang)+'</span><span class="s">'+count+' gaane ready · '+esc(LANG_HINT[lang]||"")+'</span>';
+      b.onclick=function(){ toggleSet(answers.langs,lang); renderStep(); };
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+    var note=document.createElement("p"); note.className="skip-note";
+    note.textContent="Coming soon: aur bhashayein judti rahengi.";
+    body.appendChild(note);
+  }
+  if(step===2){
+    var grid2=document.createElement("div"); grid2.className="card-grid";
+    KINDS.forEach(function(k){
+      var count=LIBRARY.filter(function(s){return s.kinds.indexOf(k[0])>=0;}).length;
+      var b=document.createElement("button");
+      b.className="pick-card"+(answers.kinds.has(k[0])?" sel":"");
+      b.setAttribute("aria-pressed", answers.kinds.has(k[0]));
+      b.innerHTML='<span class="tick">'+(answers.kinds.has(k[0])?"✓":"")+'</span><span class="t">'+esc(k[1])+'</span><span class="s">'+esc(k[2])+' · '+count+' gaane</span>';
+      b.onclick=function(){ toggleSet(answers.kinds,k[0]); renderStep(); };
+      grid2.appendChild(b);
+    });
+    body.appendChild(grid2);
+  }
+  if(step===3){
+    var inp=document.createElement("input");
+    inp.className="search-box"; inp.type="text"; inp.placeholder="Kalakaar ka naam likho — jaise Badshah, Diljit, Arijit…";
+    inp.setAttribute("aria-label","Kalakaar search karo");
+    body.appendChild(inp);
+    var chips=document.createElement("div"); chips.className="chips"; body.appendChild(chips);
+    var allArtists=[];
+    LIBRARY.forEach(function(s){ s.artist.split(",").forEach(function(a){ a=a.trim(); if(a && allArtists.indexOf(a)<0) allArtists.push(a); }); });
+    allArtists.sort();
+    function drawChips(q){
+      chips.innerHTML="";
+      var list=allArtists.filter(function(a){return !q || a.toLowerCase().indexOf(q.toLowerCase())>=0;}).slice(0,60);
+      if(!list.length){ chips.innerHTML='<span class="skip-note">Is naam ka kalakaar list me nahi mila.</span>'; return; }
+      list.forEach(function(a){
+        var c=document.createElement("button");
+        c.className="chip"+(answers.artists.has(a)?" sel":"");
+        c.textContent=(answers.artists.has(a)?"✓ ":"")+a;
+        c.onclick=function(){ toggleSet(answers.artists,a); drawChips(inp.value); updateSelCount(); };
+        chips.appendChild(c);
+      });
+    }
+    inp.oninput=function(){ drawChips(inp.value); };
+    drawChips("");
+    var note3=document.createElement("p"); note3.className="skip-note";
+    note3.textContent="Ye step optional hai — bina chune bhi set ban jayega.";
+    body.appendChild(note3);
+  }
+  if(step===4){
+    var grid4=document.createElement("div"); grid4.className="card-grid two";
+    STAGES.forEach(function(s){
+      var b=document.createElement("button");
+      b.className="pick-card"+(answers.stage===s[0]?" sel":"");
+      b.innerHTML='<span class="tick">'+(answers.stage===s[0]?"✓":"")+'</span><span class="t">'+esc(s[1])+'</span><span class="s">'+esc(s[2])+'</span>';
+      b.onclick=function(){ answers.stage=s[0]; renderStep(); };
+      grid4.appendChild(b);
+    });
+    body.appendChild(grid4);
+  }
+  if(step===5){
+    var grid5=document.createElement("div"); grid5.className="card-grid two";
+    SIZES.forEach(function(s){
+      var b=document.createElement("button");
+      b.className="pick-card"+(answers.size===s[0]?" sel":"");
+      b.innerHTML='<span class="tick">'+(answers.size===s[0]?"✓":"")+'</span><span class="t">'+esc(s[1])+'</span><span class="s">'+esc(s[2])+'</span>';
+      b.onclick=function(){ answers.size=s[0]; renderStep(); };
+      grid5.appendChild(b);
+    });
+    body.appendChild(grid5);
+  }
+  updateSelCount();
+}
+function toggleSet(set,val){ if(set.has(val)) set.delete(val); else set.add(val); }
+function updateSelCount(){
+  var txt="", ok=true;
+  if(step===1){ txt=answers.langs.size+" bhasha chuni"; ok=answers.langs.size>0; }
+  if(step===2){ txt=answers.kinds.size+" mood chune"; ok=answers.kinds.size>0; }
+  if(step===3){ txt=answers.artists.size? answers.artists.size+" kalakaar chune" : "Optional hai"; ok=true; }
+  if(step===4){ txt=STAGES.filter(function(s){return s[0]===answers.stage;})[0][1]; ok=true; }
+  if(step===5){ txt=SIZES.filter(function(s){return s[0]===answers.size;})[0][1]; ok=true; }
+  $("selCount").textContent=txt;
+  $("nextBtn").disabled=!ok;
+}
+$("backBtn").onclick=function(){ if(step>1){step--;renderStep();} };
+$("nextBtn").onclick=function(){
+  if(step<5){ step++; renderStep(); window.scrollTo({top:0}); }
+  else{
+    if(freeSetUsed && partyStartedOnce){ openGate(function(){ generateSet(); showView("review"); }); }
+    else{ generateSet(); showView("review"); }
+  }
+};
+
+/* ================= SET GENERATION ================= */
+function generateSet(){
+  var target = answers.stage==="warmup"?58 : answers.stage==="peak"?92 : 76;
+  if(answers.size==="20+") target+=4;
+  if(answers.size==="2-5") target-=4;
+  var pool = LIBRARY.filter(function(s){ return answers.langs.has(s.lang); });
+  if(!pool.length) pool = LIBRARY.slice();
+  var scored = pool.map(function(s){
+    var score = 100 - Math.abs(s.energy-target);
+    var kindHits = s.kinds.filter(function(k){return answers.kinds.has(k);}).length;
+    score += kindHits*16;
+    var fav = s.artist.split(",").some(function(a){return answers.artists.has(a.trim());});
+    if(fav) score += 42;
+    if(s.yt) score += 5;
+    score += Math.random()*26;
+    return {song:s, score:score};
+  }).sort(function(a,b){return b.score-a.score;});
+  var picked=[], artistCount={};
+  scored.forEach(function(item){
+    if(picked.length>=30) return;
+    var lead=item.song.artist.split(",")[0].trim();
+    if((artistCount[lead]||0)>=3) return;
+    artistCount[lead]=(artistCount[lead]||0)+1;
+    picked.push(item.song);
+  });
+  /* energy curve */
+  if(answers.stage==="warmup"){
+    picked.sort(function(a,b){return a.energy-b.energy;});
+  }else if(answers.stage==="rising"){
+    var sorted=picked.slice().sort(function(a,b){return a.energy-b.energy;});
+    var cut=Math.floor(sorted.length*0.35);
+    picked=sorted.slice(0,cut).concat(shuffle(sorted.slice(cut)));
+  }else{
+    picked=shuffle(picked);
+    picked.sort(function(a,b){return b.energy-a.energy;});
+    var head=picked.slice(0,5), rest=shuffle(picked.slice(5));
+    picked=head.concat(rest);
+  }
+  setList = picked.slice();
+  renderReview();
+}
+function answersSummary(){
+  var stage=STAGES.filter(function(s){return s[0]===answers.stage;})[0][1];
+  var size=SIZES.filter(function(s){return s[0]===answers.size;})[0][1];
+  var kinds=KINDS.filter(function(k){return answers.kinds.has(k[0]);}).map(function(k){return k[1];}).join(", ");
+  var totalClip=setList.reduce(function(t,s){return t+(s.hookEnd-s.hookStart);},0);
+  return setList.length+" gaane · "+Array.from(answers.langs).join(" + ")+" · "+kinds+" · "+stage+" · "+size+
+    " · Hook clips kul lagbhag "+Math.round(totalClip/60)+" minute. Har gaana seedha hook se shuru hoga aur agle me mix ho jayega. Order badlo, gaana hatao, ya farmaish jodo — phir party chalao.";
+}
+function songRow(song, idx, opts){
+  opts=opts||{};
+  var row=document.createElement("div");
+  row.className="song-row"+(opts.cls?" "+opts.cls:"");
+  var kindLab = song.kinds.slice(0,2).map(function(k){
+    var f=KINDS.filter(function(x){return x[0]===k;})[0]; return f?f[1]:k;
+  }).join(" · ");
+  row.innerHTML =
+    '<div class="song-num">'+(idx+1)+'</div>'+
+    '<div class="song-main"><div class="song-title">'+esc(song.title)+
+      '<span class="tag lime">'+esc(song.lang)+'</span>'+(song.request?'<span class="tag">Farmaish</span>':"")+'</div>'+
+    '<div class="song-sub">'+esc(song.artist)+' · '+esc(kindLab)+'</div></div>'+
+    '<div class="energy"><div class="bar"><i style="width:'+song.energy+'%"></i></div><div class="lab">Energy '+song.energy+'</div></div>'+
+    '<div class="clip">Hook '+fmt(song.hookStart)+'–'+fmt(song.hookEnd)+'</div>'+
+    '<div class="row-btns"></div>';
+  var btns=row.querySelector(".row-btns");
+  function addBtn(label,title,fn,cls){
+    var b=document.createElement("button"); b.className="icon-btn"+(cls?" "+cls:"");
+    b.textContent=label; b.title=title; b.setAttribute("aria-label",title+" — "+song.title);
+    b.onclick=function(e){e.stopPropagation();fn();};
+    btns.appendChild(b); return b;
+  }
+  if(opts.play) addBtn("▶","Yahin se party chalao",opts.play,"play");
+  if(opts.up) addBtn("↑","Upar karo",opts.up);
+  if(opts.down) addBtn("↓","Neeche karo",opts.down);
+  if(opts.remove) addBtn("✕","Hatao",opts.remove);
+  if(opts.open) addBtn("↗","YouTube par kholo",opts.open);
+  return row;
+}
+function renderReview(){
+  $("setSummary").textContent=answersSummary();
+  var list=$("reviewList"); list.innerHTML="";
+  if(!setList.length){
+    list.innerHTML='<div class="empty"><span class="display">Set khaali hai</span>Jawab badal kar naya set banao, ya neeche farmaish jodo.</div>';
+    return;
+  }
+  setList.forEach(function(song,i){
+    list.appendChild(songRow(song,i,{
+      play:function(){ startParty(setList.slice(), i); },
+      up: i>0 ? function(){ var t=setList[i-1];setList[i-1]=setList[i];setList[i]=t;renderReview(); } : null,
+      down: i<setList.length-1 ? function(){ var t=setList[i+1];setList[i+1]=setList[i];setList[i]=t;renderReview(); } : null,
+      remove:function(){ setList.splice(i,1); renderReview(); toast("Gaana hataya gaya"); }
+    }));
+  });
+}
+function makeRequestSong(name){
+  var found = LIBRARY.filter(function(s){return s.title.toLowerCase()===name.trim().toLowerCase();})[0];
+  if(found){ var c=Object.assign({},found); c.request=true; return c; }
+  return {title:name.trim(), artist:"Aapki farmaish", lang:"Farmaish", kinds:["party"], energy:90, hookStart:40, hookEnd:80, yt:"", request:true};
+}
+$("reqAddBtn").onclick=function(){
+  var v=$("reqInput").value.trim(); if(!v){toast("Pehle gaane ka naam likho");return;}
+  setList.push(makeRequestSong(v)); $("reqInput").value=""; renderReview();
+  toast("Farmaish set me jud gayi: "+v);
+};
+$("reqInput").addEventListener("keydown",function(e){ if(e.key==="Enter") $("reqAddBtn").click(); });
+$("shuffleBtn").onclick=function(){ generateSet(); toast("Naya set ban gaya"); };
+$("changeAnsBtn").onclick=function(){ step=1; renderStep(); showView("wizard"); };
+$("startPartyBtn").onclick=function(){
+  if(!setList.length){toast("Set khaali hai — pehle gaane jodo");return;}
+  startParty(setList.slice(),0);
+};
+$("saveSetBtn").onclick=function(){ promptSaveSet(setList); };
+$("downloadBtn").onclick=function(){ downloadSet(setList,"BAJAO set"); };
+function downloadSet(list,name){
+  var lines=[name,"BAJAO — party ka DJ, ready hai",""];
+  list.forEach(function(s,i){ lines.push((i+1)+". "+s.title+" — "+s.artist+" ("+s.lang+") Hook "+fmt(s.hookStart)+"-"+fmt(s.hookEnd)); });
+  var blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download=name.replace(/[^\w\- ]+/g,"")+".txt"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  toast("List download ho gayi");
+}
+
+/* ================= MODALS ================= */
+function openModal(html){
+  $("modalRoot").innerHTML='<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true">'+html+'</div></div>';
+  $("modalBack").addEventListener("click",function(e){ if(e.target.id==="modalBack") closeModal(); });
+}
+function closeModal(){ $("modalRoot").innerHTML=""; }
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeModal(); });
+
+function promptSaveSet(list, after){
+  if(!list.length){ toast("Save karne ke liye set khaali hai"); return; }
+  openModal(
+    '<h3 class="display">Set <span>save</span> karo</h3>'+
+    '<p>'+list.length+' gaano wala ye set naam dekar save kar lo, baad me Saved sets se phir chala sakte ho.</p>'+
+    '<input id="saveName" type="text" placeholder="Set ka naam — jaise: Birthday Party" aria-label="Set ka naam">'+
+    '<div class="modal-btns">'+
+      '<button class="tool-btn primary" id="doSave">Save karo</button>'+
+      '<button class="tool-btn" id="cancelSave">Rehne do</button>'+
+    '</div>');
+  $("saveName").focus();
+  $("cancelSave").onclick=function(){ closeModal(); if(after) after(false); };
+  $("doSave").onclick=function(){
+    var name=$("saveName").value.trim()||("Party set "+(savedSets.length+1));
+    savedSets.unshift({name:name, songs:list.slice(), when:new Date()});
+    closeModal(); toast("Set save ho gaya: "+name);
+    if(after) after(true);
+  };
+}
+function openGate(after){
+  pendingAfterGate=after||null;
+  openModal(
+    '<h3 class="display">Pehla set <span>free</span> tha</h3>'+
+    '<p>Agla set banane ke liye sign-in wala hissa jald aa raha hai. Tab tak guest mode me party bina ruke chalegi — koi paisa nahi, koi rukawat nahi.</p>'+
+    '<input type="email" placeholder="Email (jald aa raha hai)" aria-label="Email" disabled>'+
+    '<input type="tel" placeholder="Mobile number (jald aa raha hai)" aria-label="Mobile number" disabled>'+
+    '<div class="modal-btns">'+
+      '<button class="tool-btn primary" id="guestBtn">Guest me party chalao →</button>'+
+      '<button class="tool-btn" id="gateClose">Band karo</button>'+
+    '</div>');
+  $("guestBtn").onclick=function(){ closeModal(); if(pendingAfterGate){var f=pendingAfterGate;pendingAfterGate=null;f();} };
+  $("gateClose").onclick=closeModal;
+}
+var INFO = {
+  privacy:["Privacy","BAJAO par aapke jawab aur saved sets isi tab me rehte hain. Gaane YouTube ke through bajte hain, isliye playback par YouTube ki apni privacy policy lagti hai. Hum aapka naam, number ya password nahi maangte."],
+  terms:["Terms","BAJAO party ke liye gaano ka set banata hai aur gaane YouTube par bajata hai. Gaano ke saare haq unke asal maliko ke paas hain. Set ki list aap apne istemal ke liye download kar sakte hain."],
+  payments:["Payments","Pehla set bilkul free hai. Abhi koi payment nahi liya ja raha — jab paid plan aayega to pehle yahin saaf-saaf bataya jayega. Koi chhupa charge nahi."],
+  contact:["Contact","Koi gaana list me chahiye, koi bhasha judwani hai, ya party me kuch gadbad hui — apni baat isi page se shuru karo: pehle Song lists me dekho gaana hai ya nahi, phir farmaish wala hissa use karo. Nayi bhashayein aur gaane judte rahenge."]
+};
+function openInfo(key){
+  if(key==="lists"){ showView("lists"); renderLists(); return; }
+  var info=INFO[key]; if(!info) return;
+  openModal('<h3 class="display">'+esc(info[0])+'</h3><p>'+esc(info[1])+'</p>'+
+    '<div class="modal-btns"><button class="tool-btn primary" id="infoOk">Samajh gaya</button></div>');
+  $("infoOk").onclick=closeModal;
+}
+document.querySelectorAll("footer [data-info]").forEach(function(b){
+  b.onclick=function(){ openInfo(b.getAttribute("data-info")); };
+});
+
+/* ================= SONG LISTS ================= */
+function renderLists(){
+  var chips=$("listChips"); chips.innerHTML="";
+  var items = listMode==="lang" ? LANGUAGES : KINDS.map(function(k){return k[1];});
+  if(listMode==="kind" && KINDS.map(function(k){return k[1];}).indexOf(listSel)<0) listSel="Dance";
+  if(listMode==="lang" && LANGUAGES.indexOf(listSel)<0) listSel="Hindi";
+  items.forEach(function(name){
+    var count = listMode==="lang"
+      ? LIBRARY.filter(function(s){return s.lang===name;}).length
+      : LIBRARY.filter(function(s){return s.kinds.indexOf(KINDS.filter(function(k){return k[1]===name;})[0][0])>=0;}).length;
+    var c=document.createElement("button");
+    c.className="chip"+(listSel===name?" sel":"");
+    c.textContent=name+" · "+count;
+    c.onclick=function(){ listSel=name; renderLists(); };
+    chips.appendChild(c);
+  });
+  var songs = listMode==="lang"
+    ? LIBRARY.filter(function(s){return s.lang===listSel;})
+    : LIBRARY.filter(function(s){return s.kinds.indexOf(KINDS.filter(function(k){return k[1]===listSel;})[0][0])>=0;});
+  songs=songs.slice().sort(function(a,b){return b.energy-a.energy;});
+  $("listCount").textContent=listSel+" · "+songs.length+" gaane, energy ke hisaab se lage hue";
+  var box=$("listSongs"); box.innerHTML="";
+  songs.forEach(function(song,i){
+    box.appendChild(songRow(song,i,{
+      play:function(){ startParty(songs.slice(), i); },
+      open:function(){ window.open(song.yt?("https://www.youtube.com/watch?v="+song.yt):ytSearchUrl(song),"_blank","noopener"); }
+    }));
+  });
+  $("playListBtn").onclick=function(){
+    var set=shuffle(songs).slice(0,30);
+    set.sort(function(a,b){return b.energy-a.energy;});
+    startParty(set,0);
+  };
+}
+$("tabLang").onclick=function(){ listMode="lang"; $("tabLang").classList.add("on"); $("tabKind").classList.remove("on"); renderLists(); };
+$("tabKind").onclick=function(){ listMode="kind"; $("tabKind").classList.add("on"); $("tabLang").classList.remove("on"); renderLists(); };
+
+/* ================= SAVED SETS ================= */
+function renderSaved(){
+  var box=$("savedList"); box.innerHTML="";
+  if(!savedSets.length){
+    box.innerHTML='<div class="empty"><span class="display">Abhi koi set save nahi hai</span>Party banao, set pasand aaye to “Set save karo” dabao — wo yahan aa jayega aur ek tap me phir chalega.</div>';
+    return;
+  }
+  savedSets.forEach(function(sv,i){
+    var row=document.createElement("div"); row.className="song-row";
+    row.innerHTML='<div class="song-num">'+(i+1)+'</div><div class="song-main">'+
+      '<div class="song-title">'+esc(sv.name)+'<span class="tag lime">'+sv.songs.length+' gaane</span></div>'+
+      '<div class="song-sub">'+esc(sv.songs.slice(0,3).map(function(s){return s.title;}).join(" · "))+'…</div></div>'+
+      '<div class="row-btns"></div>';
+    var btns=row.querySelector(".row-btns");
+    function add(label,title,fn,cls){var b=document.createElement("button");b.className="icon-btn"+(cls?" "+cls:"");b.textContent=label;b.title=title;b.setAttribute("aria-label",title);b.onclick=fn;btns.appendChild(b);}
+    add("▶","Set chalao",function(){ startParty(sv.songs.slice(),0); },"play");
+    add("⬇","List download karo",function(){ downloadSet(sv.songs,sv.name); });
+    add("✕","Hatao",function(){ savedSets.splice(i,1); renderSaved(); toast("Saved set hataya gaya"); });
+    box.appendChild(row);
+  });
+}
+
+/* ================= PLAYER ================= */
+(function(){
+  var line=TICKER_LINES.join(" ✦ ")+" ✦ ";
+  $("tickerIn").textContent=line+line;
+})();
+/* YouTube IFrame API (classic script) */
+(function(){
+  var tag=document.createElement("script");
+  tag.src="https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+})();
+window.onYouTubeIframeAPIReady=function(){ ytReady=true; if(queue.length && !$("view-player").classList.contains("hidden")) loadCurrent(false); };
+
+function startParty(list, startIndex){
+  if(!list.length){ toast("Set khaali hai"); return; }
+  queue=list.slice(); qIndex=startIndex||0; fullMode=false; partyStartedOnce=true;
+  showView("player");
+  loadCurrent(true);
+  toast("Party shuru! Hook se pehla gaana baj raha hai");
+}
+function currentSong(){ return queue[qIndex]; }
+function loadCurrent(autoplay){
+  var song=currentSong(); if(!song) return;
+  stopTimers();
+  clipElapsed=0;
+  $("nowTitle").textContent=song.title;
+  $("nowArtist").textContent=song.artist+" · "+song.lang+" · Energy "+song.energy;
+  $("deckATitle").textContent=song.title;
+  $("deckASub").textContent=song.artist;
+  var next=queue[qIndex+1];
+  $("deckBTitle").textContent=next?next.title:"Set khatm hone wala hai";
+  $("deckBSub").textContent=next?next.artist:"Agla set banao ya farmaish jodo";
+  $("fullBtn").classList.toggle("on",fullMode);
+  $("fullBtn").textContent=fullMode?"Hook clip par wapas":"Poora gaana";
+  updateModeLabel(); renderQueue(); drawWave(0);
+  if(song.yt && ytReady && window.YT && YT.Player){
+    $("noVideo").classList.add("hidden");
+    $("ytHolder").classList.remove("hidden");
+    var startAt=fullMode?0:song.hookStart;
+    if(!ytPlayer){
+      ytPlayer=new YT.Player("ytHolder",{
+        videoId:song.yt,
+        playerVars:{autoplay:1,start:startAt,rel:0,playsinline:1,modestbranding:1},
+        events:{
+          onReady:function(e){ e.target.setVolume(Number($("volRange").value)); if(autoplay) e.target.playVideo(); startTimers(); },
+          onStateChange:function(e){
+            if(e.data===YT.PlayerState.PLAYING){ isPlaying=true; syncPlayBtn(); }
+            if(e.data===YT.PlayerState.PAUSED){ isPlaying=false; syncPlayBtn(); }
+            if(e.data===YT.PlayerState.ENDED){ nextSong(); }
+          },
+          onError:function(){ showNoVideo(song); startTimers(); }
+        }
+      });
+    }else{
+      try{ ytPlayer.loadVideoById({videoId:song.yt,startSeconds:startAt}); ytPlayer.setVolume(Number($("volRange").value)); }catch(err){ showNoVideo(song); }
+      startTimers();
+    }
+    isPlaying=!!autoplay;
+  }else{
+    showNoVideo(song);
+    isPlaying=!!autoplay;
+    startTimers();
+  }
+  syncPlayBtn(); updateTimeUI();
+}
+function showNoVideo(song){
+  $("ytHolder").classList.add("hidden");
+  $("noVideo").classList.remove("hidden");
+  $("nvTitle").textContent=song.title;
+  $("nvLink").href=song.yt?("https://www.youtube.com/watch?v="+song.yt+"&t="+song.hookStart+"s"):ytSearchUrl(song);
+}
+function updateModeLabel(){
+  var song=currentSong(); if(!song) return;
+  $("nowLabel").textContent="Ab baj raha hai · "+(fullMode?"Poora gaana":"Hook clip")+" · Gaana "+(qIndex+1)+" / "+queue.length;
+  $("modeLab").textContent=fullMode?"Poora gaana chal raha hai":"Hook clip "+fmt(song.hookStart)+"–"+fmt(song.hookEnd)+" · sabse best hissa";
+}
+function syncPlayBtn(){
+  $("playBtn").textContent=isPlaying?"❚❚ Pause":"▶ Play";
+  $("discA").classList.toggle("spin",isPlaying);
+  $("discB").classList.toggle("spin",false);
+}
+function stopTimers(){
+  if(ytTimer) clearInterval(ytTimer);
+  if(clipTimer) clearInterval(clipTimer);
+  ytTimer=null; clipTimer=null;
+}
+function startTimers(){
+  stopTimers(); lastTick=Date.now();
+  clipTimer=setInterval(tick,250);
+}
+function clipLength(song){ return Math.max(10,song.hookEnd-song.hookStart); }
+function tick(){
+  var song=currentSong(); if(!song) return;
+  var now=Date.now(), dt=(now-lastTick)/1000; lastTick=now;
+  if(song.yt && ytPlayer && ytPlayer.getCurrentTime){
+    var t=0,dur=0;
+    try{ t=ytPlayer.getCurrentTime()||0; dur=ytPlayer.getDuration()||0; }catch(e){}
+    if(!fullMode){
+      var remain=song.hookEnd-t;
+      if(remain<=3 && remain>0 && isPlaying){
+        try{ ytPlayer.setVolume(Math.max(8,Number($("volRange").value)*remain/3)); }catch(e){}
+      }
+      if(t>=song.hookEnd && isPlaying){ nextSong(); return; }
+      clipElapsed=Math.max(0,t-song.hookStart);
+      $("timeNow").textContent=fmt(t);
+      $("timeEnd").textContent=fmt(song.hookEnd);
+      drawWave(Math.min(1,clipElapsed/clipLength(song)));
+    }else{
+      $("timeNow").textContent=fmt(t);
+      $("timeEnd").textContent=dur?fmt(dur):"—";
+      drawWave(dur?Math.min(1,t/dur):0);
+    }
+  }else{
+    if(isPlaying) clipElapsed+=dt;
+    var len=fullMode?210:clipLength(song);
+    if(clipElapsed>=len && isPlaying){ nextSong(); return; }
+    $("timeNow").textContent=fmt((fullMode?0:song.hookStart)+clipElapsed);
+    $("timeEnd").textContent=fmt((fullMode?0:song.hookStart)+len);
+    drawWave(Math.min(1,clipElapsed/len));
+  }
+}
+function updateTimeUI(){ tick(); }
+function nextSong(){
+  if(qIndex<queue.length-1){ qIndex++; loadCurrent(true); }
+  else{
+    isPlaying=false; syncPlayBtn(); stopTimers();
+    openModal('<h3 class="display">Set <span>khatm</span> ho gaya</h3>'+
+      '<p>Saare gaane baj gaye. Ye set save kar lo taaki phir chala sako, ya naya set banao.</p>'+
+      '<div class="modal-btns">'+
+      '<button class="tool-btn primary" id="endSave">Set save karo</button>'+
+      '<button class="tool-btn" id="endNew">Naya set banao</button>'+
+      '<button class="tool-btn" id="endReplay">Wahi set phir chalao</button></div>');
+    freeSetUsed=true; updateFreeBadge();
+    $("endSave").onclick=function(){ promptSaveSet(queue,function(){ showView("saved"); renderSaved(); }); };
+    $("endNew").onclick=function(){ closeModal(); step=1; renderStep(); showView("wizard"); };
+    $("endReplay").onclick=function(){ closeModal(); qIndex=0; loadCurrent(true); };
+  }
+}
+function renderQueue(){
+  var box=$("queueList"); box.innerHTML="";
+  queue.forEach(function(song,i){
+    var cls=i===qIndex?"current":(i<qIndex?"done":"");
+    var row=songRow(song,i,{
+      cls:cls,
+      play:function(){ qIndex=i; loadCurrent(true); },
+      remove: i!==qIndex ? function(){ queue.splice(i,1); if(i<qIndex) qIndex--; renderQueue(); toast("Queue se hataya gaya"); } : null
+    });
+    box.appendChild(row);
+  });
+}
+/* waveform */
+function drawWave(progress){
+  var cv=$("wave"); if(!cv) return;
+  var ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  var song=currentSong(); var seed=7;
+  if(song){ for(var c=0;c<song.title.length;c++) seed=(seed*31+song.title.charCodeAt(c))%9973; }
+  var bars=90, bw=W/bars;
+  for(var i=0;i<bars;i++){
+    seed=(seed*1103515245+12345)%2147483648;
+    var h=10+((seed>>8)%44);
+    var x=i*bw+2, y=(H-h)/2;
+    ctx.fillStyle=(i/bars)<=progress ? "#c6ff00" : "#3a3a3a";
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(x,y,bw-4,h,3); else ctx.rect(x,y,bw-4,h);
+    ctx.fill();
+  }
+}
+$("wave").addEventListener("click",function(e){
+  var song=currentSong(); if(!song) return;
+  var rect=e.currentTarget.getBoundingClientRect();
+  var frac=Math.min(1,Math.max(0,(e.clientX-rect.left)/rect.width));
+  if(song.yt && ytPlayer && ytPlayer.seekTo){
+    var target;
+    if(fullMode){ var dur=0; try{dur=ytPlayer.getDuration()||0;}catch(err){} target=frac*(dur||song.hookEnd); }
+    else target=song.hookStart+frac*clipLength(song);
+    try{ ytPlayer.seekTo(target,true); ytPlayer.setVolume(Number($("volRange").value)); }catch(err){}
+  }else{
+    clipElapsed=frac*(fullMode?210:clipLength(song));
+  }
+  drawWave(frac); toast("Gaana "+Math.round(frac*100)+"% par le gaya");
+});
+/* controls */
+$("playBtn").onclick=function(){
+  var song=currentSong(); if(!song) return;
+  if(song.yt && ytPlayer && ytPlayer.playVideo){
+    if(isPlaying) ytPlayer.pauseVideo(); else ytPlayer.playVideo();
+  }else{
+    isPlaying=!isPlaying; lastTick=Date.now(); syncPlayBtn();
+  }
+};
+$("skipBtn").onclick=function(){ toast("Skip — agla gaana"); nextSong(); };
+$("prevBtn").onclick=function(){ if(qIndex>0){qIndex--;loadCurrent(true);} else toast("Ye pehla gaana hai"); };
+$("restartBtn").onclick=function(){ loadCurrent(true); toast("Hook se phir shuru"); };
+$("fullBtn").onclick=function(){
+  fullMode=!fullMode;
+  var song=currentSong();
+  if(song && song.yt && ytPlayer && ytPlayer.seekTo){
+    try{ ytPlayer.seekTo(fullMode?0:song.hookStart,true); ytPlayer.setVolume(Number($("volRange").value)); if(!isPlaying) ytPlayer.playVideo(); }catch(e){}
+  }else{ clipElapsed=0; }
+  $("fullBtn").classList.toggle("on",fullMode);
+  $("fullBtn").textContent=fullMode?"Hook clip par wapas":"Poora gaana";
+  updateModeLabel();
+  toast(fullMode?"Poora gaana chalega":"Hook clip par wapas aa gaye");
+};
+$("volRange").addEventListener("input",function(){
+  var song=currentSong();
+  if(song && song.yt && ytPlayer && ytPlayer.setVolume){ try{ytPlayer.setVolume(Number(this.value));}catch(e){} }
+});
+$("nextReqBtn").onclick=function(){
+  var v=$("nextReqInput").value.trim(); if(!v){toast("Pehle gaane ka naam likho");return;}
+  queue.splice(qIndex+1,0,makeRequestSong(v));
+  $("nextReqInput").value=""; renderQueue();
+  var next=queue[qIndex+1];
+  $("deckBTitle").textContent=next.title; $("deckBSub").textContent=next.artist;
+  toast("Farmaish agle number par lag gayi: "+v);
+};
+$("nextReqInput").addEventListener("keydown",function(e){ if(e.key==="Enter") $("nextReqBtn").click(); });
+$("endBtn").onclick=function(){
+  openModal('<h3 class="display">Party <span>khatm</span> karein?</h3>'+
+    '<p>Gaana ruk jayega. Khatm karne se pehle ye set save karna hai taaki agli party me phir chala sako?</p>'+
+    '<div class="modal-btns">'+
+    '<button class="tool-btn primary" id="endSave2">Save karke khatm karo</button>'+
+    '<button class="tool-btn" id="endNoSave">Bina save khatm karo</button>'+
+    '<button class="tool-btn" id="endCancel">Nahi, party chalti rahe</button></div>');
+  function finish(){
+    isPlaying=false; stopTimers(); syncPlayBtn();
+    if(ytPlayer && ytPlayer.pauseVideo){ try{ytPlayer.pauseVideo();}catch(e){} }
+    freeSetUsed=true; updateFreeBadge();
+  }
+  $("endCancel").onclick=closeModal;
+  $("endNoSave").onclick=function(){ finish(); closeModal(); step=1; renderStep(); showView("wizard"); toast("Party khatm. Naya set banao!"); };
+  $("endSave2").onclick=function(){ finish(); promptSaveSet(queue,function(){ showView("saved"); renderSaved(); }); };
+};
+
+/* ================= NAV ================= */
+$("logoBtn").onclick=function(){ showView("splash"); };
+$("startBtn").onclick=function(){ step=1; renderStep(); showView("wizard"); };
+$("splashLists").onclick=function(){ renderLists(); showView("lists"); };
+$("navSetup").onclick=function(){ step=1; renderStep(); showView("wizard"); };
+$("navLists").onclick=function(){ renderLists(); showView("lists"); };
+$("navSaved").onclick=function(){ renderSaved(); showView("saved"); };
+updateFreeBadge();
+renderStep();
+</script>
+</body>
+</html>
